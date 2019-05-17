@@ -1,4 +1,6 @@
 
+ image::https://pasteboard.co/If7dMoWe.png[title="",align="center",width=600]
+
 
 # Objective 
 
@@ -74,8 +76,6 @@ WBI works the same as your old system it just reduces the time when it fits (e.g
 |3     | -900|-300| 0 | -1200   | can irrigate 
 |4*    | -1200|-300| 0 | 0   | can irrigate -- scheduled calculate the time
 |=======================================
-
- image::https://pasteboard.co/If7dMoWe.png[title="",align="center",width=600]
 
 
 ## Back to Reality - Home Assistant 
