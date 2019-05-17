@@ -75,6 +75,7 @@ WBI works the same as your old system it just reduces the time when it fits (e.g
 |4*    | -1200|-300| 0 | 0   | can irrigate -- scheduled calculate the time
 |=======================================
 
+ image::https://pasteboard.co/If7dMoWe.png[Grafanna]
 
 
 
