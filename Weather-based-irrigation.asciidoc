@@ -1,7 +1,4 @@
 
- image::https://pasteboard.co/If7dMoWe.png[title="",align="center",width=600]
-
-
 # Objective 
 
 Let Home Assistant (HA) automatically adjusts the watering duration based on *actual* weather conditions.
@@ -13,7 +10,7 @@ The scheduling days and when to start irrigation is *constant* and set by the us
 
 Query actual weather conditions each hour from *OpenWeatherMap*  and estimate/calculate the following: +
 
-1. *Evapotranspiration*:  evaporation((ETo) is how much water is lost from your soil due to either evaporation directly into the air or transpiration through the plants and into the air,
+1. *Evapotranspiration*:  evaporation (ETo) is how much water is lost from your soil due to either evaporation directly into the air or transpiration through the plants and into the air,
 2. *Rain*: How much water is added to the soil 
 
 ETo will increase the taps queue and rain will reduce it. 
@@ -76,7 +73,6 @@ WBI works the same as your old system it just reduces the time when it fits (e.g
 |3     | -900|-300| 0 | -1200   | can irrigate 
 |4*    | -1200|-300| 0 | 0   | can irrigate -- scheduled calculate the time
 |=======================================
-
 
 ## Back to Reality - Home Assistant 
 
@@ -196,4 +192,4 @@ wb_irrigation:
        queue_sensor: sensor.wb_irrigation_p2
        water_sensor: variable.wbi_water_p2
        time_sensor: variable.wbi_last_duration_p2
- -------------------
+-------------------
