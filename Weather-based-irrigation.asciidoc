@@ -34,12 +34,16 @@ reduce the level, rain/irrigation fill it).
 
 I've tested a few methods and found that the best and most accurate one is based on link:https://en.wikipedia.org/wiki/Penman–Monteith_equation[Penman–Monteith_equation]
 
-more details is in this link:https://www.researchgate.net/profile/Steve_Evett/publication/241492864_The_Penman-Monteith_Method/links/587a5f7e08ae9275d4dee8e3/The-Penman-Monteith-Method.pdf?origin=publication_detail[book] 
+More details could be found link:https://en.wikipedia.org/wiki/Evapotranspiration[Evapotranspiration] 
+and link:http://www.fao.org/3/X0490E/x0490e08.htm#calculation%20procedures%20with%20missing%20data[ETo]
 
-Luckily there is python library from Mark Richards link:https://github.com/woodcrafty/PyETo[pyETo] that could calculate it and estimate what needed based on weather actual conditions. +
+link:http://www.fao.org/fileadmin/user_upload/faowater/docs/ReferenceManualETo.pdf[calculator]
 
+Luckily, there is a python library from *Mark* *Richards* link:https://github.com/woodcrafty/PyETo[pyETo] that could calculate it and estimate what needed based on weather actual conditions. +
 
 The value of ETo by FAO-56 Penman-Monteith is a value between 1.0 (cold) to 12.0 (very hot). +
+
+image::https://user-images.githubusercontent.com/13034429/57979726-79ab5f00-7a2a-11e9-9c48-247f5cfb1672.png[ETo over the year]
 
 To be more accurate I’ve calculated this number each hour and added it so it now it is between (~100- cold) to 300-400(hot) in ev units. 
 
@@ -49,7 +53,7 @@ OpenWeatherMap based on your accurate location could provide this information. I
 
 Total rain a day: *5* mm 
 Day Ev : 5x 100 (ev/mm) = *500* ev 
-which is 5 days of cold weather ETo without irrigation. 
+Which is 5 days of cold weather ETo without irrigation. 
 
 ### Irrigation duration
 
@@ -58,7 +62,7 @@ Irrigation duration is based on the queue level at the time of irrigation time. 
 Irrigation time = (-queue level) * max_tap_time (min)
 
 After Irrigation the queue is zeroed
-WBI works the same as your old system it just reduces the time when it fits (e.g. rain, cold days etc) 
+WBI works the same as your old system, it just reduces the time when it fits (e.g. rain, cold days etc) 
 
 *Example*: 
 
@@ -134,6 +138,7 @@ after you copy the data you should reboot/restart HA
 
 Add this to your configuration file 
 
+.HA Custom Component 
 [source,yaml]
 -------------------
 wb_irrigation:
@@ -174,7 +179,7 @@ The app is located here link:apps/heat_app.py[CWBIrrigation]. +
 
 This is an example for 2 taps 
 
-.Irrigation configuration 
+.Appdaemon Irrigation configuration 
 [source,yaml]
 -------------------
 # irrigation app
