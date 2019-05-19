@@ -103,7 +103,10 @@ WBI works the same as your old system, it just reduces the time when it fits (e.
 
 #### Sonoff 4 ch 
 
-1.	Install latest Tasmota firmware 
+image::https://user-images.githubusercontent.com/13034429/57979901-3c47d100-7a2c-11e9-8580-5a01fbaec10e.png[sonoff]
+
+
+1.	Install latest firmware from link:https://github.com/arendst/Sonoff-Tasmota[Tasmota] 
 2.	Sprinkler Valve could be any s 48VAC or DC  link:https://www.amazon.com/Orbit-Sprinkler-System-1-Inch-57467/dp/B0013I62XC/ref=sr_1_15?keywords=Sprinkler+Valve&qid=1558094079&s=gateway&sr=8-15[Sprinkler]
 3. Connect Valve, Power throw the relay ( need a picture how)
 
