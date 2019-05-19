@@ -43,9 +43,11 @@ Luckily, there is a python library from *Mark* *Richards* link:https://github.co
 
 The value of ETo by FAO-56 Penman-Monteith is a value between 1.0 (cold) to 12.0 (very hot). +
 
+an example of ETo value are taken from link:https://www.omicsonline.org/open-access/sum-of-hourly-vs-daily-penmanmonteith-grassreference-evapotranspiration-under-semiarid-and-arid-climate-2168-9768-1000202-98465.html[www.omicsonline.org] and can be seen in the following charts 
+
 image::https://user-images.githubusercontent.com/13034429/57979726-79ab5f00-7a2a-11e9-9c48-247f5cfb1672.png[ETo over the year]
 
-To be more accurate I’ve calculated this number each hour and added it so it now it is between (~100- cold) to 300-400(hot) in ev units. 
+To be more accurate I’ve calculated this number each hour and agregate it so it now it is between (~100- cold) to 300-400(hot) in ev units and *not* in mm/day.
 
 ### Estimating Rain 
 
@@ -268,6 +270,10 @@ The scheduling is constant. The algorithm could decide not to irrigate in case o
 -------------------
 sensor.wb_irrigation_p1
 -------------------
+
+This is usefull for debug (usualy it is calculated) + 
+
+image::https://user-images.githubusercontent.com/13034429/57979835-7c5a8400-7a2b-11e9-943a-d9a34fb4d345.png[developer tools]
 
 ### Winter 
 
