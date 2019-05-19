@@ -5,6 +5,17 @@ Let Home Assistant (HA) automatically adjusts the watering duration based on *ac
 The controller reduces the amount of watering when the weather cools down/rains,  and adds time when it heats up. + 
 The scheduling days and when to start irrigation is *constant* and set by the user. 
 
+## Dashboard with 2 taps
+
+image::https://user-images.githubusercontent.com/13034429/57979281-406ff080-7a24-11e9-8334-1a2764c2f846.png[dashboard]
+
+## Features
+
+1. Scheduling irrigation (days,time) - done by Appdaemon 
+2. Tune watering duration by actual weather. On rainy days no irrigation, on hot days more irrigation. After one time tuning there is no need to touch it
+3. The user set per tap week duration in minutes. This time is for the hottest days. Irrigation can't pass this duration in any case. 
+4. Water usage (Litter/Duration) by tap/day/month. Require a global home water meter and Grafana/Influx
+5. Ability to manual irrigation (manual time) in case needed 
 
 ## How it works 
 
@@ -88,13 +99,16 @@ WBI works the same as your old system it just reduces the time when it fits (e.g
 
 1.	Install latest Tasmota firmware 
 2.	Sprinkler Valve could be any s 48VAC or DC  link:https://www.amazon.com/Orbit-Sprinkler-System-1-Inch-57467/dp/B0013I62XC/ref=sr_1_15?keywords=Sprinkler+Valve&qid=1558094079&s=gateway&sr=8-15[Sprinkler]
-3. Connect Valve Power throw the relay ( need a picture how)
+3. Connect Valve, Power throw the relay ( need a picture how)
+
+
+image::https://user-images.githubusercontent.com/13034429/57979365-5a5e0300-7a25-11e9-9d5e-dbf85052c7ae.png[Sonoff 4 ch pro]
 
 
 #### Tasmota configuration 
 
 This is an example for 2 taps. 
-The rules make sure that the taps won’t stay opened in case of a network problem. 
+The rules make sure that the taps won’t stay open in case of a network problem. 
 You should tune the time for your usec-case.  
 
 .Tasmota configuration (once)
@@ -193,3 +207,81 @@ wb_irrigation:
        water_sensor: variable.wbi_water_p2
        time_sensor: variable.wbi_last_duration_p2
 -------------------
+
+
+## What to Tune and How? 
+
+There are two main seasons and two main domains that need to be tuned . In Israel, there is the summer (most of the year) and some days of winters. In some other area (e.g. tropical) the rain factor is more important 
+
+### Summer 
+
+1. Set the average *day* temperature (Celsius) of the hottest day and average hours day in this day. 
+ You can use link:https://www.holiday-weather.com/[this] to get the info 
+
+.Appdaemon
+[source,yaml]
+-------------------
+m_temp_celsius: 31 
+m_temp_hours: 13 
+-------------------
+
+What's important about those two values is the multiplication of them. In the above example the per day ev is 31*13= 400  
+
+2. Set the week time (minutes) per tap
+
+You should change the `input_number.wbi_week_p2_duration` value to be the *total* week time (minutes) in the hottest day. 
+
+.Appdaemon
+[source,yaml]
+-------------------
+m_week_duration_min: input_number.wbi_week_p2_duration
+-------------------
+
+
+3. Scheduling per tap 
+
+.Appdaemon 
+[source,yaml]
+-------------------
+  taps: 
+     - name: p1
+       days: [2,5]  # 1-7 1 for sunday, .. 7 for saturday 
+       stime: "05:45:00" # time to start irrigating 
+-------------------
+
+In this example it is Monday and Thursday at 05:45 in the morning 
+
+The scheduling is constant. The algorithm could decide not to irrigate in case of rain or to reduce the duration
+
+(it is not possible to have constant irrigation times)
+
+
+3. Changing the per tap queue level
+
+.Appdaemon 
+[source,yaml]
+-------------------
+sensor.wb_irrigation_p1
+-------------------
+
+### Winter 
+
+.HA Custom Component
+[source,yaml]
+-------------------
+wb_irrigation:
+  rain_factor: 90
+  max_ev: 3000 
+  min_ev: -1500.0
+-------------------
+
+INFO: This values are located in the custom component (not in appdaemon) - so changing those value requires HA restart 
+
+1. Rain factor: mm to ev factor. see above 
+2. max_ev : Using this value you can limit the maximum number or *no* irrigation due to heavy rain. 
+for example  let's say you have 50mm of rain. with 90 rain factor it gives 4,500. With cool weather with ev=100 it be converted to 45 days without Irrigation. if you want to limit it to 5 days of cool days (ev~100). you should set this value to 500.
+
+
+## Grafana/Influx configuration 
+
+todo 
