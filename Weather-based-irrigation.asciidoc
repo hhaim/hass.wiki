@@ -177,7 +177,7 @@ In case the tap state is changed to ON (manually) the time is taken from the inp
 
 It is possible to estimate how much littler is consumed by each tap using the global water input sensor (if exists)  
 
-See here for switch and sensor defenition for this app to work 
+See here for switch and sensor definition for this app to work 
 
 link:https://github.com/hhaim/hass/blob/master/pkgs/irrigation.yaml[custom]
 
