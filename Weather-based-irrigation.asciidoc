@@ -141,7 +141,10 @@ after you copy the data you should reboot/restart HA
 
 ### Enable wbi component 
 
-Add this to your configuration file 
+Add this to your configuration file. + 
+
+This is the core that maintain the queue level per tap and calculate the ETo. +
+
 
 .HA Custom Component 
 [source,yaml]
