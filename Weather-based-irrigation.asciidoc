@@ -179,8 +179,12 @@ It is possible to estimate how much littler is consumed by each tap using the gl
 
 See here for switch and sensor defenition for this app to work 
 
-link:pkgs/irrigation.yaml[pkgs/irrigation.yaml]. +
-The app is located here link:apps/heat_app.py[CWBIrrigation]. +
+link:https://github.com/hhaim/hass/blob/master/pkgs/irrigation.yaml[custom]
+
+link:https://github.com/hhaim/hass/blob/master/apps/apps.yaml#L221[app conf]
+
+link:https://github.com/hhaim/hass/blob/master/apps/heat_app.py#L1062[app code]
+
 
 This is an example for 2 taps 
 
