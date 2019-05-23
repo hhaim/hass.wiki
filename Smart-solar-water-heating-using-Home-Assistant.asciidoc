@@ -1,3 +1,5 @@
+This page will guide you how to convert your old solar water heater into a smart one. 
+
 # Features 
 
 1. Monitor the water temperature 
