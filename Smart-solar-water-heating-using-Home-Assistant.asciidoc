@@ -1,8 +1,8 @@
 # Features 
 
 1. Monitor the water temperature 
-2. Turn on the electric boiler automatically 
-3. Notify in case of solar panels issue or heater issue (effectiveness issue)
+2. Turn on the electric heater automatically
+3. Notify in case of a solar panels issue or a heater issue (effectiveness issue)
 
 # Dashboard 
 
@@ -11,18 +11,19 @@ image::https://user-images.githubusercontent.com/13034429/58249852-9f0cd580-7d68
 # How it works 
 
 In Israel it is common to find link:https://en.wikipedia.org/wiki/Solar_water_heating[solar water heater] 
+(this project could with a small changes on electrical heater too)
 
 image::https://user-images.githubusercontent.com/13034429/58248489-f0b36100-7d64-11e9-9291-336f812fbb7b.png[title="solar water heater"]
 
-In this system, there is a place to put a **mechanical** thermostat. The objective of this device is to identify that the heater was left opened and to close the heater so the boiler won't blowe 
+In this system, there is a place to put a **mechanical** thermostat. The objective of this device is to identify that the heater was left opened and to turn it off so the boiler won't blowe due to heat. 
 
 image::https://user-images.githubusercontent.com/13034429/58248789-c57d4180-7d65-11e9-8fd8-576844f0f404.png[title="mechanical thermostat"]
 
-At is placed at the bottom of the boiler. 
+It is located at the bottom of the boiler (see #1)
 
-Using this project we will convert this termostat to a digital temperature monitor and **keeping** the  mechanical thermostat working. 
+Using this project we will convert this mechanical thermostat to a digital temperature monitor while **keeping** the  mechanical thermostat (in case of a bug in the software)
 
-image::https://user-images.githubusercontent.com/13034429/58249057-826f9e00-7d66-11e9-83bc-cbacf072281a.png[150,150,title="Termostat is located in #1"]
+image::https://user-images.githubusercontent.com/13034429/58249057-826f9e00-7d66-11e9-83bc-cbacf072281a.png[150,150,title="thermostat is located in #1"]
 
 
 # Ingredients
@@ -36,22 +37,24 @@ image::https://user-images.githubusercontent.com/13034429/58249215-f6aa4180-7d66
 # Hardware installation 
 
 1. You should have wifi signals near your boiler 
-2. TH16 + DS18 should be connected to the boiler power input the DS18 should be inserted into the thermostat (it is not simple to keep them both but it is possible if you replace the cable to a smaller cable) 
-3. Keep the main power always on (it is power to the TH16). Now HASS will take charge  
+2. TH16 + DS18 should be connected to the boiler power input (before the thermostat) the DS18 should be inserted into the thermostat (it is not simple to keep them both due to the cable,  but it is possible if you replace the cable to a smaller cable) 
+3. Keep the main power always on (it will power the TH16). Now HASS will take charge of things (don't worry, it is a good thing) 
 
-## Tasmota firmware configuration 
+## Tasmota firmware configuration (failsafe)
 
-This configuration should be done once. The rules make sure the bolier is failsafe. E.g. in case of a network issue or mqtt/HA restart/stuck it will turn off automatically  
+This configuration should be done once. The rules make sure the boiler failsafe. E.g. in case of a network issue or mqtt/HA restart/stuck it will turn off automatically  
 
 .Tasmota configuration (once)
 [source,yaml]
--------------------
+--------------
+
 Rule1 on Power1#state==1 do  RuleTimer1 7200 endon on Rules#Timer=1 do power off endon on Power1#state==0 do  RuleTimer1 off endon
 Rule1 on
 poweronstate 0
 TelePeriod 60
 SetOption36 20
----------------
+
+--------------
 
 ## Install HA custom component 
 
@@ -60,18 +63,19 @@ make sure you are in sync with the the right version of hass (see above)
 after you copy the data you should reboot/restart HA
 
 
-# Configuraiton 
+# HA Configuration 
 
 The switch configuration 
 
 .Switch
 [source,yaml]
--------------------
+---------------
 switch:
 
   - platform: tasmota
     name: b0
     stopic: b0
+
 ---------------
 
 It is important to use the custom component (tasmota) see discussion link:https://github.com/home-assistant/home-assistant/issues/18703[here]
@@ -80,6 +84,7 @@ The sensors
 
 [source,yaml]
 -------------------
+
 sensor:
 
   - platform: mqtt
@@ -99,20 +104,64 @@ sensor:
     entity_id: switch.b0
     state_on: 'on'
     state_off: 'off'
----------------
+
+-------------------
+
+full configuration can be found here link:https://github.com/hhaim/hass/blob/master/pkgs/bolier.yaml[boiler]
+
+# AppDaemon app
+
+When the app is enabled, the algorithm works as follow. 
+
+1. If the water temperature is lower than user-min and UV index is lower than 1 ( no sun right now) turn on the heater
+2. If the water temperature is higher than user-max stop the heater. 
+3. Calculate some variables - for Grafana chars 
+4. watchdog the time the switch is opened   
+
+In simple words it keep the water hot because it is now known when it will needed. In case there is a Sun outside let the Sun heat it (UV index is higher than 1)
+
+[source,yaml]
+-------------------
+
+boiler_timer_off:
+  module: heat_app
+  class: SimpleTimerOff
+  input_start: switch.b0
+  input_time:  input_number.boiler_timer_time
+  switchs : [switch.b0]
+
+boiler_automation:
+  module: heat_app
+  class: CBoilerAutomation
+  switch: switch.b0 #input . switch on/off
+  temp: sensor.btemp0 # input: temp sensor 
+  input_automation: input_boolean.boiler_auto_enable # input: GUI enable/disable
+  input_temp_min:   input_number.boiler_temp_min # input: GUI tune
+  input_temp_max:   input_number.boiler_temp_max # input: GUI tune
+  sensor_eff_power: variable.boiler_eff_power0 # # output: variable to calc effectiveness 
+  sensor_eff_solar:  variable.boiler_eff_solar0 # output: variable to calc effectiveness 
+  input_uv:  sensor.dark_sky_uv_index # input: UV index 
+-------------------
 
 
 
+## Grafana
 
+### temperature, heat effectiveness 
 
+image::https://user-images.githubusercontent.com/13034429/58251334-1001bc80-7d6c-11e9-9a9f-4773b16d331f.png[700,700,title="temperature/speed of heating (solar/electric)"]
 
+The yellow stands for the speed the water is heating up. in case this number is dropping it means that the effectiveness of the solar panels or heater is going down.
 
+image:https://user-images.githubusercontent.com/13034429/58251515-7d155200-7d6c-11e9-8ae2-e5f8c71fe937.png[700,700,title="query"]
 
+### Total power (kw/h) per day
 
+image::https://user-images.githubusercontent.com/13034429/58251613-b5b52b80-7d6c-11e9-9ac0-188bf941380f.png[title="kwh per day"]
+The b stand for kwh for the boiler based on the hours the switch was working.
 
+image::https://user-images.githubusercontent.com/13034429/58251844-63283f00-7d6d-11e9-9963-7de56db026b2.png[500,500,title="query"]
 
+**notes**: It wasn't possible to use the integral of the switch.on.off due to a bug in InfluxDb, So I've used diff function on the accumulation that works. 
 
-
-
-
-
+see this defect link:https://github.com/influxdata/influxdb/issues/13968[integral does not work]
