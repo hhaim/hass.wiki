@@ -149,7 +149,7 @@ boiler_automation:
 ## Tunning 
 
 I found that turning it to minimum (input min/max) save a lot of water. 
-The reason is that one of my son loves to shower and he consumes all the hot water he can consume. So tuning it to 100 degree means that he will have a lot of water to consume . Keeping it at the minimum I can **indirectly** tune the maximum time of the shower :smile: 
+The reason is that one of my sons loves to shower and he consumes all the hot water he could. So tuning it high value  means **very** long showers. Keeping it low  **indirectly** tune the maximum time of the shower :smile: 
 
 
 I wish I could have a mechical water switch that could switch the hot water with icy cold water.
