@@ -121,7 +121,10 @@ When the app is enabled, the algorithm works as follow.
 3. Calculate some variables - for Grafana chars 
 4. watchdog the time the switch is opened   
 
-In simple words it keep the water hot because it is now known when it will needed. In case there is a Sun outside let the Sun heat it (UV index is higher than 1)
+In simple words keep the water always hot. In case there is a Sunlight let the Sun heat it (UV index is higher than 1)
+
+NOTE: I found that the energy waste is negligible beacuse the heat is saved. Only when you are going to vacation it is better to disable the app. 
+ 
 
 [source,yaml]
 -------------------
