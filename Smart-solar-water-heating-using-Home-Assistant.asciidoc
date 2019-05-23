@@ -1,0 +1,29 @@
+# Features 
+
+1. Monitor the water temperature 
+2. Turn on the electric boiler automatically 
+3. Notify in case of solar panels issue or heater issue (effectiveness issue)
+
+
+# How it works 
+
+In Israel it is common to find link:https://en.wikipedia.org/wiki/Solar_water_heating[solar water heater] 
+
+image::https://user-images.githubusercontent.com/13034429/58248489-f0b36100-7d64-11e9-9291-336f812fbb7b.png[title="solar water heater"]
+
+In this system, there is a place to put a **mechanical** thermostat. The objective of this device is to identify that the heater was left opened and to close the heater so the boiler won't blowe 
+
+image::https://user-images.githubusercontent.com/13034429/58248789-c57d4180-7d65-11e9-8fd8-576844f0f404.png[title="mechanical thermostat"]
+
+At is placed at the bottom of the boiler. 
+
+Using this project we will convert this termostat to a digital temperature monitor and **keeping** the  mechanical thermostat working. 
+
+image::https://user-images.githubusercontent.com/13034429/58249057-826f9e00-7d66-11e9-83bc-cbacf072281a.png[title="Termostat is located in #1"]
+
+
+# 
+
+
+
+
