@@ -4,6 +4,9 @@
 2. Turn on the electric boiler automatically 
 3. Notify in case of solar panels issue or heater issue (effectiveness issue)
 
+# Dashboard 
+
+image::https://user-images.githubusercontent.com/13034429/58249852-9f0cd580-7d68-11e9-9c17-892d7aa505f4.png[600,600,title="dashboard"]
 
 # How it works 
 
@@ -19,10 +22,96 @@ At is placed at the bottom of the boiler.
 
 Using this project we will convert this termostat to a digital temperature monitor and **keeping** the  mechanical thermostat working. 
 
-image::https://user-images.githubusercontent.com/13034429/58249057-826f9e00-7d66-11e9-83bc-cbacf072281a.png[title="Termostat is located in #1"]
+image::https://user-images.githubusercontent.com/13034429/58249057-826f9e00-7d66-11e9-83bc-cbacf072281a.png[150,150,title="Termostat is located in #1"]
 
 
-# 
+# Ingredients
+
+1. HA
+2. Appdaemon
+3. Sonoff TH16 with DS18B20 sensor 
+
+image::https://user-images.githubusercontent.com/13034429/58249215-f6aa4180-7d66-11e9-8df6-496e78887159.png[150,150,title="Sonoff TH16"]
+
+# Hardware installation 
+
+1. You should have wifi signals near your boiler 
+2. TH16 + DS18 should be connected to the boiler power input the DS18 should be inserted into the thermostat (it is not simple to keep them both but it is possible if you replace the cable to a smaller cable) 
+3. Keep the main power always on (it is power to the TH16). Now HASS will take charge  
+
+## Tasmota firmware configuration 
+
+This configuration should be done once. The rules make sure the bolier is failsafe. E.g. in case of a network issue or mqtt/HA restart/stuck it will turn off automatically  
+
+.Tasmota configuration (once)
+[source,yaml]
+-------------------
+Rule1 on Power1#state==1 do  RuleTimer1 7200 endon on Rules#Timer=1 do power off endon on Power1#state==0 do  RuleTimer1 off endon
+Rule1 on
+poweronstate 0
+TelePeriod 60
+SetOption36 20
+---------------
+
+## Install HA custom component 
+
+Copy this project `<config directory>/custom_components/` folder to your `<config directory>` directory 
+make sure you are in sync with the the right version of hass (see above)
+after you copy the data you should reboot/restart HA
+
+
+# Configuraiton 
+
+The switch configuration 
+
+.Switch
+[source,yaml]
+-------------------
+switch:
+
+  - platform: tasmota
+    name: b0
+    stopic: b0
+---------------
+
+It is important to use the custom component (tasmota) see discussion link:https://github.com/home-assistant/home-assistant/issues/18703[here]
+
+The sensors 
+
+[source,yaml]
+-------------------
+sensor:
+
+  - platform: mqtt
+    name: "btemp0"
+    state_topic: "tele/b0/SENSOR"
+    value_template: "{{value_json['DS18B20'].Temperature }}"
+    qos: 1
+    unit_of_measurement : "C" 
+  
+  - platform: statistics
+    entity_id: sensor.btemp0
+    max_age:
+      minutes: 600
+
+  - platform: accumulator
+    name: boiler_total_hours2
+    entity_id: switch.b0
+    state_on: 'on'
+    state_off: 'off'
+---------------
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
