@@ -1,7 +1,10 @@
 1. Install AppDaemon - link:https://appdaemon.readthedocs.io/en/latest/INSTALL.html[install appdaemon]
 2. Copy all ```<config directory>/apps/``` folder to your ```<config directory>```
 3. Copy ```<config directory>/appdaemon.yaml``` to your ```<config directory>```
-4. Update ```appdaemon.yaml``` with Timezone and token 
+4. Update ```appdaemon.yaml``` with Timezone and token. +
+ 
+Token can be generated using this link:https://appdaemon.readthedocs.io/en/latest/CONFIGURE.html[token guide]
+
 5. Update your ```<config directory>/apps/apps.yaml``` 
 ** Keep only the apps required (e.g. only  ```water_monitor``` )   NOTE:this is important 
 6. restart appDaemon and look into the log  ```$sudo systemctl restart appdaemon```
