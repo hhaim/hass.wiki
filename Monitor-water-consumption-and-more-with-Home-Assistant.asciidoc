@@ -119,8 +119,7 @@ image::https://user-images.githubusercontent.com/13034429/58245995-b2b33e80-7d5e
 
 This will shows how much water was consumed in one single burst without closing the water. remember that the Wemo D1 has resolution of 60sec so we can know that there is no water flowing only after 60sec and minimum water pulse it 1 pulse in 60sec. +
 
-This is good to identify the long shower guys at the you house, I find culprit at my home and my consumption was dropped by half.  
-
+This is good to identify the guys that like very long shower.   
 The AppDaemon is updating a variable that now you can use 
 
 image::https://user-images.githubusercontent.com/13034429/58246232-32410d80-7d5f-11e9-8c58-a4d7a94e4b8f.png[title="water bursts"]
