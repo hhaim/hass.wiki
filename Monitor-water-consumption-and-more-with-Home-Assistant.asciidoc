@@ -126,6 +126,7 @@ The AppDaemon is updating a variable that now you can use
 image::https://user-images.githubusercontent.com/13034429/58246232-32410d80-7d5f-11e9-8c58-a4d7a94e4b8f.png[title="water bursts"]
 
 This is simple query 
+
 image::https://user-images.githubusercontent.com/13034429/58246279-4e44af00-7d5f-11e9-9036-6a04f48c981a.png[title="query"]
 
 ### Water leakage (l)  
