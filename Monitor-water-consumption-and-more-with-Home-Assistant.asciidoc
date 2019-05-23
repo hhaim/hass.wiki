@@ -104,4 +104,49 @@ water_monitor:
 
 ## Grafana/Influx configuration 
 
-todo 
+First, you should add influxDb and install Grafana.  There are some good tutorials how to do that. 
+
+
+### Per day consumption (l)  for the last 30 days
+
+image::https://user-images.githubusercontent.com/13034429/58244093-96ad9e00-7d5a-11e9-81cf-da9e28fecc29.png[title="per day report"]
+
+image::https://user-images.githubusercontent.com/13034429/58245912-88618100-7d5e-11e9-8363-f8a2de2de29e.png[title="query"]
+
+image::https://user-images.githubusercontent.com/13034429/58245995-b2b33e80-7d5e-11e9-99e5-d8b5a5d7ed17.png[title="change the time range"]
+
+### Water bursts (l)  
+
+This will shows how much water was consumed in one single burst without closing the water. remember that the Wemo D1 has resolution of 60sec so we can know that there is no water flowing only after 60sec and minimum water pulse it 1 pulse in 60sec. +
+
+This is good to identify the long shower guys at the you house, I find culprit at my home and my consumption was dropped by half.  
+
+The AppDaemon is updating a variable that now you can use 
+
+image::https://user-images.githubusercontent.com/13034429/58246232-32410d80-7d5f-11e9-8c58-a4d7a94e4b8f.png[title="water bursts"]
+
+This is simple query 
+image::https://user-images.githubusercontent.com/13034429/58246279-4e44af00-7d5f-11e9-9036-6a04f48c981a.png[title="query"]
+
+### Water leakage (l)  
+
+Identity a lonely single pulses of water (not litter) while you are not at home. This is a signal of a small leakage 
+
+image::https://user-images.githubusercontent.com/13034429/58246379-95cb3b00-7d5f-11e9-9aab-d5bc0d32ac14.png[title="water leakage"]
+
+The query is the same as above but on the leakage variable 
+
+image::https://user-images.githubusercontent.com/13034429/58246443-c27f5280-7d5f-11e9-9035-6b2995c30c77.png[title="query"]
+
+It is calculated using AppDaemon app
+
+
+### Water flow speed (l/m)  
+
+image::https://user-images.githubusercontent.com/13034429/58246660-551ff180-7d60-11e9-8779-a815fffbd028.png[title="water speed"]
+
+image::https://user-images.githubusercontent.com/13034429/58246718-7a146480-7d60-11e9-93ae-37b13eb543cd.png[title="query"]
+
+
+
+
