@@ -21,7 +21,7 @@ image::https://user-images.githubusercontent.com/13034429/58243664-bdb7a000-7d59
 
 #### Tasmota configuration 
 
-Configure the one of the GPIO to be ``Counter`` . Each pulse will increment the counter. However, hardware reset will reset the counter. Because of that there is a need for a custom component 
+Configure the one of the GPIO to be ``Counter`` . Each pulse will increment the counter. However, power cycle will reset the counter. Because of that there is a need for a custom component 
 
 .Tasmota configuration (once)
 [source,python]
@@ -31,6 +31,7 @@ TelePeriod 60
 SetOption36 20
 -------------------
 
+image::https://user-images.githubusercontent.com/13034429/58314666-aab7d500-7e18-11e9-91ae-a6b45cc62d8a.png[counter"]
 
 ### Install HA custom component 
 
