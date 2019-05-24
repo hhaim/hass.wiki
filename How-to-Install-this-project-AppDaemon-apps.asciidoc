@@ -6,7 +6,9 @@
 Token can be generated using this link:https://appdaemon.readthedocs.io/en/latest/CONFIGURE.html[token guide]
 
 5. Update your ```<config directory>/apps/apps.yaml``` 
-** Keep only the apps required (e.g. only  ```water_monitor``` )   NOTE:this is important 
-6. restart appDaemon and look into the log  ```$sudo systemctl restart appdaemon```
+** Keep only the apps required (e.g. only  ```water_monitor``` )   
+
+
+6. Restart appDaemon and look into the log  ```$sudo systemctl restart appdaemon```
 7. look into the log ```journalctl -u appdaemon.service -f```
 
