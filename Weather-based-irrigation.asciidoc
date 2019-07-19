@@ -169,7 +169,17 @@ look into this example link:https://github.com/hhaim/hass/blob/master/pkgs/irrig
 1. A free token from openweathermap. Add your taps in this example there are two taps 
 2. p1 and p2 is the names of the taps. 
 
-
+After this stage you should have five new sensors (base on the above configuration)
+ 
+.sensors 
+[options="header",cols="4,1,6"]
+|=======================================
+| sensor name                   | units |  desc
+| sensor.wb_irrigation_px       | ev | per tap ev queue value 
+| sensor.wb_irrigation_fao56    |  ev | per day ev value  
+| sensor.wb_irrigation_rain     |  mm/hour| per hour mm rain (aggregation,reset every day) 
+| sensor.wb_irrigation_rain_day | mm/day | last day total mm or rain   
+|=======================================
 
 ### Appdaemon script 
 
@@ -178,6 +188,7 @@ The total time is calculated from the weather component (*wb_irrigation* see bel
 
 In case the tap state is changed to ON (manually) the time is taken from the input and weather queue is not updated.+ 
 
+see how to install in the Wiki (other section).
 It is possible to estimate how much littler is consumed by each tap using the global water input sensor (if exists)  
 
 See here for switch and sensor definition for this app to work 
@@ -201,18 +212,18 @@ wb_irrigation:
   m_temp_celsius: 31 #fill from here https://www.holiday-weather.com/ average *day* temperatures in celsius hottest month
   m_temp_hours: 13 # average day hours hottest month
   enabled: input_boolean.wbi_enabled #disable irrigation 
-  water_sensor: sensor.water_total_external_norm # read total water  # optional to read water global sensor 
-  notify: [tap_open] 
+  water_sensor: sensor.water_total_external_norm # read total water, optional to read water global sensor shoiuld be removed in case you don't have a global sensor  
+  notify: [tap_open] # enable notification with the calculated time. Good for new users for evaluating the algorithm 
   taps: 
-     - name: p1
-       days: [2,5]  # 1-7 1 for sunday, .. 7 for saturday 
-       stime: "05:45:00" # time to start irrigating 
-       m_week_duration_min: input_number.wbi_week_p1_duration
-       switch: switch.wbi_p1
-       manual_duration: input_number.wbi_p1_duration
-       queue_sensor: sensor.wb_irrigation_p1 
-       water_sensor: variable.wbi_water_p1
-       time_sensor: variable.wbi_last_duration_p1
+     - name: p1 # the name of the tap (just a name)
+       days: [2,5]  # days for schedule, 1-7 1 for sunday, .. 7 for saturday 
+       stime: "05:45:00" # time to start irrigating for each day in days  
+       m_week_duration_min: input_number.wbi_week_p1_duration # a input time in minutes. This in the total week time to irrigate for the **hottest** day 
+       switch: switch.wbi_p1  # switch to enable/disable the tap ("on" is enabled, "off" is disabled)
+       manual_duration: input_number.wbi_p1_duration # the timer for manual operation (on/off) 
+       queue_sensor: sensor.wb_irrigation_p1       # from wbi component, queue (in ev) for tap p1. used to tune the irrigation dynamically 
+       water_sensor: variable.wbi_water_p1         #  running variable counter for the total water in litter (from global sensor if exists).  *Always* should be provided.      
+       time_sensor: variable.wbi_last_duration_p1  # running variable counter for the time in minutes. can be used for estimating the water (litters). *Always* should be provided.  
        
      - name: p2
        days: [1,3,5]
