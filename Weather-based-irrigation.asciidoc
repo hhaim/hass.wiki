@@ -24,7 +24,6 @@ Query actual weather conditions each hour from *OpenWeatherMap*  and estimate/ca
 1. *Evapotranspiration*:  evaporation (ETo) is how much water is lost from your soil due to either evaporation directly into the air or transpiration through the plants and into the air,
 2. *Rain*: How much water is added to the soil 
 
-ETo will increase the taps queue and rain will reduce it. 
 The idea was taken from a leaky bucket (networking  policers).+
 Each tap will maintain a virtual queue and irrigation time will be calculated in such a way to zero the queue (ev
 reduce the level, rain/irrigation fill it). 
