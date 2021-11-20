@@ -335,7 +335,7 @@ link to what i used,
 https://www.aliexpress.com/item/2027467349.html?spm=a2g0s.9042311.0.0.17e54c4dyM59S7[AliExpress example]
 
 The principal of the sensor is simple, every 0.5mm of water, it toggles the wire (connect and disconnect). 
-So 1 pulse should be 1 mm of water. Tasmota will count the pulses. + 
+So 1 pulse should be 1 mm of water. Tasmota will count the pulses. for more details see http://vwlowen.co.uk/picaxe/weather-station/page-5.htm[here]. + 
 
 The cost of the device is about ~9$. In my case I had a Tasmota located outside so I've just needed to use another GPIO. (water and rain)
   
