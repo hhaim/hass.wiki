@@ -42,11 +42,11 @@ Luckily, there is a python library from *Mark* *Richards* link:https://github.co
 
 The value of ETo by FAO-56 Penman-Monteith is a value between 1.0 (cold) to 12.0 (very hot). +
 
-an example of ETo value are taken from link:https://www.omicsonline.org/open-access/sum-of-hourly-vs-daily-penmanmonteith-grassreference-evapotranspiration-under-semiarid-and-arid-climate-2168-9768-1000202-98465.html[www.omicsonline.org] and can be seen in the following charts 
+an example of ETo value is taken from link:https://www.omicsonline.org/open-access/sum-of-hourly-vs-daily-penmanmonteith-grassreference-evapotranspiration-under-semiarid-and-arid-climate-2168-9768-1000202-98465.html[www.omicsonline.org] and can be seen in the following charts 
 
 image::https://user-images.githubusercontent.com/13034429/57979726-79ab5f00-7a2a-11e9-9c48-247f5cfb1672.png[ETo over the year]
 
-To be more accurate I’ve calculated this number each hour and agregate it so it now it is between (~100- cold) to 300-400(hot) in ev units and *not* in mm/day.
+To be more accurate I’ve calculated this number each hour and aggregate it so it now it is between (~100- cold) to 300-400(hot) in ev units and *not* in mm/day.
 
 ### Estimating Rain 
 
@@ -321,22 +321,26 @@ todo
 ## Local Rain sensor 
 
 *Update 11/2021*
-Lately at my place *Openweather* API are not accurate and does not report rain when it's raining (it worked great a year ago 2020). 
-Rain sensor is a critical part of the solution, it does not need to be super accurate but it should report rain when it's raining. 
-To solve this I connected an external rain sensor to Tasmota with CLK configuration (see in water sensor)
+Lately *Openweather* API does report rain (it worked perfectly a year ago 2020, maybe related to covid-19). 
+Rain sensor is a critical part of the solution, it does not need to be super accurate but it should report rain when it's raining!
+To solve this I connected an external rain sensor to Tasmota with ```clock``` configuration similar to the water sensor.
 
 ### The sensor 
 
+image::https://user-images.githubusercontent.com/13034429/142733197-9e22793e-6f32-4231-824d-c50199473c9f.png[title="rain sensor",width=400,height=400]
+
+link to what i used, 
 https://www.aliexpress.com/item/2027467349.html?spm=a2g0s.9042311.0.0.17e54c4dyM59S7[AliExpress example]
 
-The principal of the sensor is simple, every 0.5mm of water, it toggle the wire (connect and disconnect). 
-so 1 clock should be 1 mm of water. 
+The principal of the sensor is simple, every 0.5mm of water, it toggles the wire (connect and disconnect). 
+So 1 full pulse should be 1 mm of water. Tasmota will count the pulses instead of the weatherAPI.
 
+The cost of the device is about ~9$. In my case I had a Tasmota located outside so I've used another GPIO. (water and rain)
   
 ### Tasmota configuration
 
 I've used GPIO-5 with pull up-resistor of 5K. 
-Configure is ``Counter`` . Each pulse (off/on) increments the counter by 1 so 1 is 1mm. However, power cycle will reset the counter. Because of that there is a need for a custom component 
+Configure is ``Counter``. Each pulse (off/on) increments the counter by 1 so 1 clock is 1mm. However, power cycle will reset the counter. Because of that there is a need for a custom component (similar to water sensor)
 
 .Tasmota configuration (once)
 [source,python]
@@ -345,8 +349,6 @@ CounterDebounce 1000
 TelePeriod 60
 SetOption36 20
 -------------------
-
-
  
 ### HA counter component 
 
@@ -365,3 +367,9 @@ sensor:
     expire_after: 300
     value_template: "{{ (90 + (value))|int }}"
 -------------------
+
+** to do **
+
+
+
+
