@@ -316,3 +316,52 @@ for example  let's say you have 50mm of rain. with 90 rain factor it gives 4,500
 ## Grafana/Influx configuration 
 
 todo 
+
+
+## Local Rain sensor 
+
+*Update 11/2021*
+Lately at my place *Openweather* API are not accurate and does not report rain when it's raining (it worked great a year ago 2020). 
+Rain sensor is a critical part of the solution, it does not need to be super accurate but it should report rain when it's raining. 
+To solve this I connected an external rain sensor to Tasmota with CLK configuration (see in water sensor)
+
+### The sensor 
+
+https://www.aliexpress.com/item/2027467349.html?spm=a2g0s.9042311.0.0.17e54c4dyM59S7[AliExpress example]
+
+The principal of the sensor is simple, every 0.5mm of water, it toggle the wire (connect and disconnect). 
+so 1 clock should be 1 mm of water. 
+
+  
+### Tasmota configuration
+
+I've used GPIO-5 with pull up-resistor of 5K. 
+Configure is ``Counter`` . Each pulse (off/on) increments the counter by 1 so 1 is 1mm. However, power cycle will reset the counter. Because of that there is a need for a custom component 
+
+.Tasmota configuration (once)
+[source,python]
+-------------------
+CounterDebounce 1000  
+TelePeriod 60
+SetOption36 20
+-------------------
+
+
+ 
+### HA counter component 
+
+Add this to your configuration file. + 
+
+.HA Custom Component 
+[source,yaml]
+-------------------
+sensor:
+  - platform: tasmota
+    name: local_rain_total
+    stopic: water_out
+    id: 2
+    unit_of_measurement: 'mm'
+    icon: mdi:water-pump
+    expire_after: 300
+    value_template: "{{ (90 + (value))|int }}"
+-------------------
