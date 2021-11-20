@@ -320,9 +320,11 @@ todo
 
 ## Local Rain sensor 
 
-*Update 11/2021*
+*Update 11/2021* +
+
 Lately *Openweather* API does report rain (it worked perfectly a year ago 2020, maybe related to covid-19). 
-Rain sensor is a critical part of the solution, it does not need to be super accurate but it should report rain when it's raining!
+Rain sensor is a critical part of the solution, it does not need to be super accurate but it should report rain when it's raining! +
+
 To solve this I connected an external rain sensor to Tasmota with ```clock``` configuration similar to the water sensor.
 
 ### The sensor 
@@ -333,14 +335,16 @@ link to what i used,
 https://www.aliexpress.com/item/2027467349.html?spm=a2g0s.9042311.0.0.17e54c4dyM59S7[AliExpress example]
 
 The principal of the sensor is simple, every 0.5mm of water, it toggles the wire (connect and disconnect). 
-So 1 full pulse should be 1 mm of water. Tasmota will count the pulses instead of the weatherAPI.
+So 1 pulse should be 1 mm of water. Tasmota will count the pulses.+
 
-The cost of the device is about ~9$. In my case I had a Tasmota located outside so I've used another GPIO. (water and rain)
+The cost of the device is about ~9$. In my case I had a Tasmota located outside so I've just needed to use another GPIO. (water and rain)
   
 ### Tasmota configuration
 
-I've used GPIO-5 with pull up-resistor of 5K. 
-Configure is ``Counter``. Each pulse (off/on) increments the counter by 1 so 1 clock is 1mm. However, power cycle will reset the counter. Because of that there is a need for a custom component (similar to water sensor)
+I've used GPIO-5 with pull up-resistor of 5K (GPIO-14 has an internal pull-up used for water in my case).+
+
+Configure is ``Counter``. Each pulse (off/on) increments the counter by 1 so 1 clock is 1mm. However, power cycle will reset the counter. Because of that there is a need for a custom component (similar to water sensor).+
+
 
 .Tasmota configuration (once)
 [source,python]
@@ -368,7 +372,7 @@ sensor:
     value_template: "{{ (90 + (value))|int }}"
 -------------------
 
-** to do **
+** to be continue do, there is no support in the component yet **
 
 
 
