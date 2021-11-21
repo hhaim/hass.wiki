@@ -370,10 +370,31 @@ sensor:
     unit_of_measurement: 'mm'
     icon: mdi:water-pump
     expire_after: 300
-    value_template: "{{ (90 + (value))|int }}"
+    value_template: "{{ (0 + (value))|int }}"
 -------------------
 
-*to be continue do, there is no support in the component yet*
+.External_rain field
+[source,yaml]
+-------------------
+wb_irrigation:
+  api_key: !secret openweathermap_key
+  rain_factor: 90
+  max_ev: 3000 
+  min_ev: -1500.0
+  name: "wb_irrigation"
+  external_rain : "sensor.external_rain"  # add this to point to the external sensor
+  #debug: true 
+  longitude: !secret accurate_longitude
+  latitude: !secret accurate_latitude
+  elevation: !secret accurate_elevation
+  taps: 
+    - name: p1
+    - name: p2
+-------------------
+
+
+NOTE: When using external sensor it is assumed that the counter/value of rain sensor is going up (similar to water sensor) and it is not reset or going down. 
+
 
 
 
