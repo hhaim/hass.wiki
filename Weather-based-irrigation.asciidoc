@@ -295,6 +295,9 @@ This is usefull for debug (usualy it is calculated) +
 
 image::https://user-images.githubusercontent.com/13034429/57979835-7c5a8400-7a2b-11e9-943a-d9a34fb4d345.png[developer tools]
 
+
+image::https://user-images.githubusercontent.com/13034429/146738480-09fd9d04-b7ae-48eb-9d9b-28b0bd57e048.png[ newer version of hass developer tools]
+
 ### Winter 
 
 .HA Custom Component
