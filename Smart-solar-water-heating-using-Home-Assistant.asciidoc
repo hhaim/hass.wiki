@@ -56,8 +56,21 @@ Rule1 on
 poweronstate 0
 TelePeriod 60
 SetOption36 20
+--------------
+
+Another better alternative is to use pulseTime tasmota command (without complex rules)
+
+.Tasmota configuration (once)
+[source,yaml]
+--------------
+
+poweronstate 0
+TelePeriod 60
+SetOption36 20
+pulsetime 7200
 
 --------------
+
 
 ## Install HA custom component 
 
