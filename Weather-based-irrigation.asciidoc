@@ -134,9 +134,7 @@ SetOption36 20
 
 ### Install HA custom component 
 
-Copy this project `<config directory>/custom_components/` folder to your `<config directory>` directory 
-make sure you are in sync with the the right version of hass (see above)
-after you copy the data you should reboot/restart HA
+see wiki section ( Install HA custom component)
 
 ### Enable wbi component 
 
