@@ -323,7 +323,7 @@ todo
 
 *Update 11/2021* +
 
-Lately *Openweather* API does report rain (it worked perfectly a year ago 2020, maybe related to covid-19). 
+Lately *Openweather* API does **not** report rain correctly (it has been working perfectly for two years, maybe related to covid-19). 
 Rain sensor is a critical part of the solution, it does not need to be super accurate but it should report rain when it's raining! +
 
 To solve this I connected an external rain sensor to Tasmota with ```clock``` configuration similar to the water sensor.
