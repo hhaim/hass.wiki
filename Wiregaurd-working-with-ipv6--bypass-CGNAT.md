@@ -9,6 +9,20 @@ IPv6 can help here, but there are a few issues that need to be solved first (sim
 
 2. Now that duckdns has both ipv6 and ipv4 (for CGNAT better to disable ipv4) it would be possible to connect wiregaurd client (the client has only domain ). It prefers ipv6  
 
+this is the lines in the configuration.yaml 
+
+```
+#duckdns:
+#  domain: !secret duckdns_domain 
+#  access_token: !secret duckdns_tocken
+
+duckdns_ipv4_ipv6:
+  access_token: !secret duckdns_tocken
+  domain: !secret duckdns_domain 
+  ipv4_mode: duckdns
+  ipv6_mode: nameserver
+```
+
 3. rule in the router to allow forwarding udp/ipv6:51820 traffic to hass server bypassing the firewall (again this is not NAT forward)
 
 with openwrt it would look like this (replace xxx with static dnsmasq ipv6 of the hass server, the MSB/64 is dynamic so it is not possible to use it)
@@ -26,6 +40,6 @@ config rule
 
 ```
 
-4. **docker ipv6 **: no need to enable ipv6. Port forwarding is done for both ipv4 (native) and ipv6 (v6->v4 translation by host). The docker image after the bridge work with **only** ipv4 and the host is doing the translation. ``` docker inspect wiregaud```  will show the port forwarding rules and one with ```::``` is matched to ipv6. 
+4. **docker ipv6** : no need to enable ipv6. Port forwarding is done for both ipv4 (native) and ipv6 (v6->v4 translation by host). The docker image after the bridge work with **only** ipv4 and the host is doing the translation. ``` docker inspect wiregaud```  will show the port forwarding rules and one with ```::``` is matched to ipv6. 
 
  
