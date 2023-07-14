@@ -18,6 +18,7 @@
 
 
 see https://github.com/hhaim/hass/commit/dfe646271338e6bcd2493d466db70d33820eb343
+https://github.com/hhaim/hass/commit/a60df2473de268f11f578d360c53bc5c93ea2a0b
 
 
 
