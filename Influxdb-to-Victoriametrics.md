@@ -17,4 +17,7 @@
 3. remove the old influxDB DB
 
 
+see https://github.com/hhaim/hass/commit/dfe646271338e6bcd2493d466db70d33820eb343
+
+
 
