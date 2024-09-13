@@ -342,7 +342,12 @@ The cost of the device is about ~9$. In my case I had a Tasmota located outside 
   
 ### Tasmota configuration
 
-I've used GPIO-5 with pull up-resistor of 5K (GPIO-14 has an internal pull-up used for water in my case). +
+
+image::https://github.com/user-attachments/assets/ec5d9d95-0d16-4286-91db-1641fc44c406[tasmota]
+
+
+I've used GPIO-13 with pull up-resistor of 5K (GPIO-14 has an internal pull-up used for water in my case). +
+
 
 
 Configure is ``Counter``. Each pulse (off/on) increments the counter by 1 so 1 clock is 1mm. However, power cycle will reset the counter. Because of that there is a need for a custom component (similar to water sensor). +
